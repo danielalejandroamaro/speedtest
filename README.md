@@ -8,6 +8,8 @@ periodo de calentamiento.
 - **Python** (`speedtest.py`): solo biblioteca estándar — **sin dependencias**.
   Entorno gestionado con [`uv`](https://docs.astral.sh/uv/).
 - **PowerShell** (`speedtest.ps1`): alternativa sin Python (PowerShell 7+).
+- **Batch/cmd** (`speedtest.bat`): mono-hilo con `curl` nativo; no instala nada,
+  pero al ser una sola conexión **no satura** enlaces rápidos.
 
 > ⚠️ **Importante — no uses Cloudflare como medida principal.**
 > En las pruebas, `speed.cloudflare.com` **limitaba la IP** (HTTP 429/403 al abrir
@@ -50,6 +52,16 @@ pwsh ./speedtest.ps1
 pwsh ./speedtest.ps1 -Threads 16 -Duration 15
 pwsh ./speedtest.ps1 -Provider cloudflare
 ```
+
+### cmd.exe / `.bat` (mono-hilo, sin instalar nada)
+
+```bat
+speedtest.bat
+speedtest.bat https://proof.ovh.net/files/100Mb.dat
+```
+
+Usa `curl` (incluido en Windows 10/11). Una sola conexión: más simple, pero
+**no satura** enlaces rápidos; para la medida real usa Python o PowerShell.
 
 ---
 
@@ -131,6 +143,7 @@ speedtest/
 ├── .python-version     # Python 3.14 (lo usa uv)
 ├── uv.lock             # lockfile reproducible
 ├── speedtest.py        # herramienta principal (stdlib)
-├── speedtest.ps1       # versión PowerShell
+├── speedtest.ps1       # versión PowerShell (multi-hilo)
+├── speedtest.bat       # versión cmd/curl (mono-hilo)
 └── README.md
 ```
