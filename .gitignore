@@ -1,0 +1,17 @@
+# Entorno gestionado por uv
+.venv/
+# Cache de Python
+__pycache__/
+*.pyc
+# uv
+.uv/
+# Secretos (token del bot de Telegram, chat_id)
+.env
+# Informes generados (bateria.ps1 / speedtest) — txt y md
+informe-*
+# Volcados del router (pueden traer SSID/credenciales)
+router_dump/
+# Manual del fabricante (copyright, no es código)
+*.pdf
+# Config local de Claude Code
+.claude/

@@ -1,0 +1,22 @@
+[project]
+name = "speedtest"
+version = "1.1.0"
+description = "Mide la velocidad real de descarga de tu conexion (CDN + conexiones en paralelo)."
+readme = "README.md"
+requires-python = ">=3.9"
+# Sin dependencias: solo biblioteca estandar de Python.
+dependencies = [
+    "python-decouple>=3.8",
+    "requests>=2.32.5",
+]
+
+[project.scripts]
+speedtest = "speedtest:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# El proyecto es un unico modulo en la raiz, no un paquete.
+include = ["speedtest.py"]
